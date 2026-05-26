@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+<title>Danh sach hoc sinh</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 600px;
+            max-width: 100%;
+        }
+
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #f2f2f2;
+        }
+
+        a {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: #0b63ce;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<h1>Danh sach hoc sinh</h1>
+
+<a th:href="@{/add-student}">Them hoc sinh moi</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Ten</th>
+        <th>Diem</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="student : ${students}">
+        <td th:text="${student.id}"></td>
+        <td th:text="${student.name}"></td>
+        <td th:text="${student.score}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
